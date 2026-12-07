@@ -50,6 +50,8 @@ Double-clicking the file may dump everything into a single column. Open it like 
 - **Excel in Portuguese:** Data → Get Data → From Text/CSV → choose the file → delimiter "Comma".
 - **LibreOffice:** File → Open → in the import window check "Comma" and "Evaluate formulas".
 
+**Tested in LibreOffice on 06/12/2026** (the formulas calculated and matched `calcula.py`). The Google Sheets and Excel paths above were not tested here: if the formulas show up as text, open the file in LibreOffice or Google Sheets and save it as `.xlsx`, or use `calcula.py`.
+
 Only change the cells marked ENTRADA (input) (rows 2 to 10). The formulas use only addition, subtraction, multiplication, and division, so they work the same in any program. After opening, save it as a spreadsheet (`.xlsx` or `.ods`) to keep the formatting.
 
 ## The process, from start to finish

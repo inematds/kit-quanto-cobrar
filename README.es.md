@@ -50,6 +50,8 @@ Hacer doble clic en el archivo puede meter todo en una sola columna. Ábrelo as�
 - **Excel en español:** Datos → Obtener datos → Desde texto/CSV → elige el archivo → delimitador "Coma".
 - **LibreOffice:** Archivo → Abrir → en la ventana de importación marca "Coma" y "Evaluar fórmulas".
 
+**Probado en LibreOffice el 06/12/2026** (las fórmulas calcularon y coincidieron con `calcula.py`). Los caminos de Google Sheets y Excel no se probaron aquí: si las fórmulas aparecen como texto, abre el archivo en LibreOffice o en Google Sheets y guárdalo como `.xlsx`, o usa `calcula.py`.
+
 Cambia solo las celdas marcadas con ENTRADA (filas 2 a 10). Las fórmulas usan solo suma, resta, multiplicación y división, para que funcionen igual en cualquier programa. Después de abrirla, guárdala como hoja de cálculo (`.xlsx` u `.ods`) para conservar el formato.
 
 ## El proceso, de principio a fin

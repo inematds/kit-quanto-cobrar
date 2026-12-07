@@ -44,11 +44,13 @@ O resultado é um **número de partida para testar**, não "o preço". Os multip
 
 ### Como abrir a planilha
 
-Dois cliques no arquivo podem jogar tudo numa coluna só. Abra assim:
+Dois cliques no arquivo podem jogar tudo numa coluna só. Abra pela importação:
 
 - **Google Sheets:** Arquivo → Importar → Upload → escolha o arquivo → tipo de separador "Vírgula".
 - **Excel em português:** Dados → Obter Dados → De Texto/CSV → escolha o arquivo → delimitador "Vírgula".
 - **LibreOffice:** Arquivo → Abrir → na janela de importação marque "Vírgula" e "Avaliar fórmulas".
+
+**Testado no LibreOffice em 06/12/2026** (as fórmulas calcularam e bateram com o `calcula.py`). No Google Sheets e no Excel o caminho acima não foi testado aqui: se as fórmulas aparecerem como texto, abra no LibreOffice ou no Google Sheets e salve como `.xlsx`, ou use o `calcula.py`.
 
 Troque só as células marcadas com ENTRADA (linhas 2 a 10). As fórmulas usam só soma, subtração, multiplicação e divisão, para funcionar igual em qualquer programa. Depois de abrir, salve como planilha (`.xlsx` ou `.ods`) para guardar a formatação.
 
