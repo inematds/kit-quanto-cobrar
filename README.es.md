@@ -1,10 +1,12 @@
 # Kit Cuánto Cobrar (Kit Quanto Cobrar)
 
+[![Kit Cuánto Cobrar](guia/assets/banner-es.jpg)](https://inematds.github.io/kit-quanto-cobrar/guia/es/)
+
 **Descubre cuánto cobrar por una automatización con IA a partir de una cuenta que tu cliente entiende: cuánto cuesta hoy la tarea manual y cuánto ahorra.** Kit gratuito de INEMA, con calculadora (hoja de cálculo y script), modelos de cobro, propuesta de una página y un prompt que arma la propuesta sin inventar números.
 
 🎬 Video: <!-- VIDEO -->
 
-📖 Guía: https://inematds.github.io/kit-quanto-cobrar/guia/
+📖 Guía: https://inematds.github.io/kit-quanto-cobrar/guia/es/
 
 [🇧🇷 Português](README.md) · [🇺🇸 English](README.en.md) · 🇪🇸 Español
 

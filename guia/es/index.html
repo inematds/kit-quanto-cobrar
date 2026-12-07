@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<!--
+  Guide (ES) — "Kit Quanto Cobrar". Versões: en/ e es/.
+  Números: só os de exemplos.md (exemplos montados, não clientes reais; calcula.py rodado em 06/12/2026) e do README.
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuánto Cobrar — kit gratis de INEMA</title>
+<meta name="description" content="Kit gratis de INEMA para saber cuánto cobrar por una automatización con IA: hoja de cálculo que calcula el costo de la tarea, el ahorro del cliente y tres rangos de precio con tu piso (tu precio mínimo), modelos de cobro, propuesta de una página y un prompt que no inventa números.">
+<meta property="og:title" content="Cuánto Cobrar — kit gratis de INEMA">
+<meta property="og:description" content="Armas la automatización. ¿Y el precio, a ojo? El kit hace la cuenta. Gratis en inema.club, directo en internet.">
+<meta property="og:image" content="https://inematds.github.io/kit-quanto-cobrar/guia/assets/banner-es.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/kit-quanto-cobrar/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/kit-quanto-cobrar/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/kit-quanto-cobrar/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206;
+    --amb:#FACC15; --amb-t:#FACC15;
+    --link:#FACC15; --foco:#FACC15;
+    --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --ok:#4ade80; --bad:#F0918A;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb:#a16207; --amb-t:#1a1a22; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --ok:#15803d; --bad:#A83426;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  code,pre{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO: grade 2x2 — título | banner ; botões | foto */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .forte{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(1.05rem,1.9vw,1.3rem)/1.1 Sora,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.17rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .largo{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.m{max-width:760px;margin-top:24px}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .pub img{display:block;width:100%;height:auto;flex:none;aspect-ratio:3/2;object-fit:cover}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:30px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;border:2px solid var(--fill);color:var(--amb-t);font:800 1.35rem/42px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.15rem,2.1vw,1.4rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+  .analogia{margin-top:4px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+
+  /* as partes do kit */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:360px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .origem{color:var(--mut);font-size:.9rem}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .painel{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .painel .ctl{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .painel .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .linhas{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+  .linhas li{display:flex;gap:10px;align-items:center;font-size:.93rem;padding:6px 8px;border-radius:8px;background:var(--card);border:1px solid var(--line)}
+  .linhas .ic{flex:none;width:22px;text-align:center;font-size:.95rem}
+  .linhas .dim{color:var(--mut)}
+  .conf li{opacity:.35;transition:opacity .3s}
+  .conf li.vis{opacity:1}
+  .conf li.bad{border-color:var(--bad)}
+  .placar{margin-top:10px;font:600 .9rem Sora,sans-serif;text-align:center;min-height:1.4em}
+  .legenda{color:var(--mut);font-size:.82rem;margin-top:8px;text-align:center}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;color:var(--mut);white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:40px;padding-top:30px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .tres-c{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.12rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:10px}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+  .questao .analogia{margin-top:18px}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font-size:.88rem;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+  .cmd{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+  .cmd h3{font-size:1.05rem;font-weight:800;margin-bottom:8px}
+  .cmd pre{margin:10px 0;padding:12px 14px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;font-size:.9rem;white-space:pre-wrap;overflow-wrap:anywhere}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+
+  /* vídeo */
+  .video-pendente{margin-top:22px;aspect-ratio:16/9;max-width:760px;border:1.5px dashed var(--dash);border-radius:16px;background:var(--bg2);display:grid;place-items:center;text-align:center;padding:20px;color:var(--mut);font:600 1rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.3rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+  .medido-lista{margin:22px 0 0;padding-left:1.2em;display:grid;gap:8px;max-width:52em}
+  #prova .sub{max-width:52em}
+
+  /* relacionados */
+  .rel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .rel a{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-decoration:none;color:var(--txt)}
+  .rel a:hover{border-color:var(--fill)}
+  .rel .tipo{font:600 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .rel b{font:800 1.02rem/1.25 Sora,sans-serif}
+  .rel span.d{color:var(--mut);font-size:.9rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "f2" "bot" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos,.tres-c,.duas{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .jl-viz{max-width:420px;width:100%;margin:0 auto}
+    .rel{grid-template-columns:1fr 1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .tag{margin-top:0}
+    .rel,.numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+  }
+  /* kit quanto cobrar: calculadora animada, exemplos e cartão com dois links */
+  .calc li.res{border-color:var(--dash)}
+  .calc li.res b{font-family:Sora,sans-serif}
+  .calc li.alerta{border-color:var(--bad)}
+  .ex{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .ex h3{font-size:clamp(1.2rem,2.3vw,1.5rem);font-weight:800}
+  .ex .sit{color:var(--mut);margin-top:10px;max-width:52em}
+  .ex .duas{align-items:start}
+  .ex .tabela-wrap{margin-top:18px}
+  .tabela.estreita{min-width:0}
+  .tabela td.v{white-space:nowrap;font-variant-numeric:tabular-nums}
+  .tabela tr.forte td,.tabela tr.forte th{font-weight:600;color:var(--txt)}
+  .ex .piso{margin-top:14px}
+  .ex .ensina{margin-top:14px}
+  .etiqueta{display:inline-block;font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.4em .6em;border-radius:6px;border:1px solid var(--dash);color:var(--mut);margin-bottom:10px}
+  .rel > div{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .rel > div a{display:inline;padding:0;border:0;background:none;color:var(--link);text-decoration:underline}
+  .rel > div b a{color:var(--txt)}
+</style>
+</head>
+<body>
+
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Seções">
+    <a href="#kit">El kit</a><a href="#importantes">Preguntas</a><a href="#comecar">En la práctica</a><a href="#video">Video</a><a href="#prova">Ejemplo</a><a href="#relacionados">Cursos</a>
+  </nav>
+  <span class="lang" aria-label="Idioma">
+    <a href="../">PT</a>
+    <a href="../en/">EN</a>
+    <a class="on" href="./" aria-current="true">ES</a>
+  </span>
+</div></div>
+
+<!-- ========== TOPO ========== -->
+<header class="hero" id="top"><div class="wrap">
+  <div class="h-top">
+    <h1>
+      <span class="marcao"><span class="forte">Cuánto cobrar</span> <span class="esp">kit gratis de INEMA</span></span><span class="vh">: </span>
+      <span class="manchete"><span class="l">Armas la automatización.</span> <span class="l">¿Y el precio, a ojo?</span> <span class="l"><em>El kit hace la cuenta.</em></span></span>
+    </h1>
+    <p class="lead">Adivinar bajo es trabajar gratis; adivinar alto asusta al cliente. Este kit gratis calcula cuánto le cuesta hoy al cliente la tarea manual, cuánto ahorra con la automatización y tres rangos de precio, ya revisando tu piso (tu precio mínimo). Te llevas una propuesta de una página con números que el cliente entiende.</p>
+  </div>
+  <figure class="f2"><img src="../assets/banner-es.jpg" alt="Cuánto cobrar: tu precio a partir de la cuenta del cliente" width="1400" height="788"></figure>
+  <div class="h-bot">
+    <div class="cta">
+      <a class="btn" href="#comecar">Empezar por la hoja de cálculo
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+      <a class="btn ghost" href="#prova">Ver el ejemplo calculado</a>
+    </div>
+    <ul class="fatos">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Gratis y abierto. Sin programar: una hoja de cálculo que calcula sola.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Para freelancers, consultores principiantes y agencias pequeñas.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Ejemplo calculado el 06/12/2026 (no es un cliente real): una tarea que cuesta R$ 3.683,33 al mes.</span></li>
+    </ul>
+  </div>
+  <figure class="f1"><img src="../assets/hero.jpg" alt="Una mano señala un gráfico de barras crecientes impreso sobre una mesa de reuniones" width="1100" height="733"></figure>
+</div></header>
+
+<main>
+
+<!-- ========== EM UMA FRASE ========== -->
+<section id="resumo"><div class="wrap"><div class="col">
+  <p class="kicker">En una frase</p>
+  <p class="frase"><strong>Quieres cobrar un precio que el cliente acepte y que pague tu trabajo.</strong> Este kit gratuito de INEMA cambia la adivinanza por una cuenta que el cliente entiende: cuánto cuesta hoy la tarea manual y cuánto ahorra con la automatización. Trae cuatro partes:</p>
+  <ul class="tres-j">
+    <li><b>la calculadora</b>: una hoja de cálculo que da el costo de la tarea, el ahorro y tres rangos de precio;</li>
+    <li><b>los modelos de cobro</b>: cinco formas de cobrar, con cuándo usarlas y sus trampas;</li>
+    <li><b>la propuesta</b>: una página con tres opciones, el alcance y el checklist de entrega;</li>
+    <li><b>el prompt</b>: tu IA arma la propuesta solo con tus números.</li>
+  </ul>
+  <p class="mut">El resultado es un número de partida para probar, no "el precio". El kit no conoce el precio de mercado de tu ciudad.</p>
+</div></div></section>
+
+<!-- ========== PARA QUEM ========== -->
+<section id="quem"><div class="wrap">
+  <p class="kicker">Para quién</p>
+  <h2>Es para ti si estás empezando a vender automatización</h2>
+  <div class="publicos">
+    <article class="pub"><img src="../assets/quem-freela.jpg" alt="Freelancer revisa una hoja de cálculo en la laptop, con un bolígrafo en la mano" loading="lazy" width="760" height="507">
+      <h3>Eres freelancer</h3>
+      <p>Ya sabes armar la automatización, pero el presupuesto sale a ojo. La cuenta muestra cuánto le cuesta la tarea al cliente y cuánto necesitas cobrar para que valga la pena.</p>
+      <p class="usa">Usas: <b>la hoja de cálculo y el piso</b></p></article>
+    <article class="pub"><img src="../assets/quem-consultor.jpg" alt="Consultor muestra un gráfico de barras en la tableta a una dueña de negocio" loading="lazy" width="760" height="507">
+      <h3>Eres consultor principiante</h3>
+      <p>En la reunión, el dueño quiere saber cuánto gana antes de saber cómo funciona. La propuesta de una página empieza por el costo de hoy, con sus propias palabras.</p>
+      <p class="usa">Usas: <b>la propuesta y el prompt</b></p></article>
+    <article class="pub"><img src="../assets/quem-agencia.jpg" alt="Dos personas de una agencia pequeña señalan tres columnas en un monitor" loading="lazy" width="760" height="507">
+      <h3>Tienes una agencia pequeña</h3>
+      <p>Cada persona del equipo cobra a su manera. Los cinco modelos de cobro y el alcance punto por punto hacen que todos hablen el mismo idioma.</p>
+      <p class="usa">Usas: <b>los modelos de cobro y el alcance</b></p></article>
+  </div>
+</div></section>
+
+<!-- ========== COMO FUNCIONA ========== -->
+<section id="passos"><div class="wrap">
+  <figure class="largo"><img src="../assets/banner-grade-es.jpg" alt="Las piezas del kit: calculadora, rangos de precio, tu piso, modelos de cobro, propuesta de 1 página y prompt sin inventar números" loading="lazy" width="1400" height="788"></figure>
+  <hr class="risco">
+  <p class="kicker">Cómo funciona</p>
+  <h2>Cómo funciona, en 5 pasos</h2>
+  <p class="sub">Tú preguntas, la hoja de cálculo calcula, tú eliges y escribes. Las horas reales de la entrega corrigen tu próximo precio.</p>
+  <div class="passos">
+    <article class="passo">
+      <header><span class="n">1</span><h3>Consigue el kit</h3></header>
+      <div class="quem"><span class="tag">Tú</span><p>Abres el repositorio en GitHub (la página pública donde se guarda el kit) y descargas la hoja de cálculo, o el kit completo.</p></div>
+      <p class="porque"><span>Por qué</span>Todo está en una sola carpeta: calculadora, modelos, propuesta y prompt.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">2</span><h3>Pregúntale al cliente</h3></header>
+      <div class="quem"><span class="tag">Tú</span><p>Quién hace la tarea, cuánto gana, cuántas horas por semana, cuántas personas, cuánto va a quitar la automatización y cuánto cuestan las herramientas.</p></div>
+      <p class="porque"><span>Por qué</span>Los números del cliente son los que hacen que la cuenta valga. El kit no conoce su salario.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">3</span><h3>Haz la cuenta</h3></header>
+      <div class="quem"><span class="tag prog">La hoja de cálculo</span><p>Calcula el costo de la tarea por mes y por año, el ahorro del cliente y tres rangos de precio: conservador, probable y agresivo.</p></div>
+      <div class="quem"><span class="tag">Tú</span><p>Revisas tu piso: el mínimo para que tus horas valgan la pena. Un rango por debajo del piso no te sirve.</p></div>
+      <p class="porque"><span>Por qué</span>El precio sale del ahorro del cliente, y el piso protege tu lado.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">4</span><h3>Elige el modelo y escribe la propuesta</h3></header>
+      <div class="quem"><span class="tag">Tú</span><p>Eliges cómo cobrar (pago único, implementación + mensualidad, mantenimiento…) y llenas la propuesta de una página y el alcance.</p></div>
+      <div class="quem"><span class="tag ia">La IA</span><p>Si quieres, ChatGPT o Claude arma la propuesta con el prompt del kit, usando solo los números que le des.</p></div>
+      <p class="porque"><span>Por qué</span>Un alcance por escrito evita el "solo una cosita más" sin fin.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">5</span><h3>Entrega y anota</h3></header>
+      <div class="quem"><span class="tag">Tú</span><p>Sigues el checklist de entrega y anotas las horas reales y las respuestas del cliente ("sí", "no", "caro").</p></div>
+      <p class="porque"><span>Por qué</span>Las horas reales corrigen tu próximo precio, un escalón a la vez.</p>
+    </article>
+  </div>
+</div></section>
+
+<!-- ========== AS 4 PARTES ========== -->
+<section id="kit"><div class="wrap">
+  <p class="kicker">Las 4 partes</p>
+  <h2>La calculadora, los modelos, la propuesta y el prompt</h2>
+  <p class="sub">La calculadora dice cuánto. Los modelos dicen cómo paga el cliente. La propuesta pone todo en una página, y el prompt ayuda a escribir sin inventar números.</p>
+  <div class="jeitos-l">
+
+    <article class="jeito-l">
+      <div class="jl-viz">
+        <div class="painel" data-conf>
+          <div class="ctl"><span>Ejemplo 1 · clínica</span><button type="button" data-btn>Pausar</button></div>
+          <ul class="linhas conf calc">
+            <li><span class="ic" data-r="✎">·</span><span>Salario: R$ 2.200,00 · cargas sociales: 70%</span></li>
+            <li><span class="ic" data-r="✎">·</span><span>25 h por semana × 2 personas</span></li>
+            <li><span class="ic" data-r="✎">·</span><span>La automatización quita el 60% · herramienta: R$ 300,00</span></li>
+            <li class="res"><span class="ic" data-r="=">·</span><span>Costo mensual de la tarea: <b>R$ 3.683,33</b></span></li>
+            <li class="res"><span class="ic" data-r="=">·</span><span>Ahorro neto por mes: <b>R$ 1.910,00</b></span></li>
+            <li class="res"><span class="ic" data-r="✓">·</span><span>Probable: R$ 7.640,00 + R$ 286,50/mes</span></li>
+            <li class="res alerta"><span class="ic" data-r="⚠">·</span><span>Conservador: por debajo del piso</span></li>
+          </ul>
+          <p class="placar" data-placar aria-live="off"></p>
+          <p class="legenda">Ejemplo, no es un cliente real. Las cuentas completas están en "El ejemplo".</p>
+        </div>
+      </div>
+      <div class="jl-txt">
+        <p class="num">Parte 1</p>
+        <h3>La calculadora</h3>
+        <p class="bom">Para saber cuánto cuesta hoy la tarea y cuánto cobrar.</p>
+        <p>Solo cambias las celdas marcadas como ENTRADA. La hoja de cálculo calcula sola el costo de la tarea, el ahorro del cliente, tres rangos (implementación de 2, 4 o 6 meses de ahorro, más una mensualidad del 10%, 15% o 20% de ese ahorro) y tu piso, con un margen del 35%. Si prefieres la terminal, tienes la misma cuenta en un pequeño programa en Python.</p>
+        <p class="analogia"><b>Como en el día a día:</b> el recibo de luz antes y después de cambiar los focos. El cliente ve cuánto gasta hoy y cuánto deja de gastar, y tu precio sale de esa diferencia.</p>
+        <ul class="chips"><li>9 entradas</li><li>3 rangos</li><li>piso con margen del 35%</li><li>probada en LibreOffice</li></ul>
+      </div>
+    </article>
+
+    <article class="jeito-l">
+      <div class="jl-viz">
+        <div class="painel">
+          <ul class="linhas">
+            <li><span class="ic">1</span><span><b>Pago único</b> <span class="dim">— entrega cerrada, que funciona sola</span></span></li>
+            <li><span class="ic">2</span><span><b>Implementación + mensualidad</b> <span class="dim">— depende de herramientas y ajustes</span></span></li>
+            <li><span class="ic">3</span><span><b>Mantenimiento</b> <span class="dim">— algo ya entregado que necesita seguir funcionando</span></span></li>
+            <li><span class="ic">4</span><span><b>Paquete de horas</b> <span class="dim">— pedidos pequeños e impredecibles</span></span></li>
+            <li><span class="ic">5</span><span><b>Suscripción</b> <span class="dim">— la misma solución para muchos clientes</span></span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="jl-txt">
+        <p class="num">Parte 2</p>
+        <h3>Los modelos de cobro</h3>
+        <p class="bom">Para elegir cómo paga el cliente.</p>
+        <p>Cinco formas de cobrar automatización e IA, cada una con cuándo usarla, pros, contras y trampas. Ninguna es la correcta para todos los casos: la elección depende del tipo de entrega y de lo que el cliente puede aprobar.</p>
+        <p class="analogia"><b>Como en el día a día:</b> comprar el carro de contado o con el servicio incluido. El carro es el mismo; cambia lo que paga el dueño y cuándo.</p>
+        <ul class="chips"><li>5 modelos</li><li>cuándo usar</li><li>trampas</li></ul>
+      </div>
+    </article>
+
+    <article class="jeito-l">
+      <div class="jl-viz">
+        <div class="painel">
+          <ul class="linhas">
+            <li><span class="ic">1</span><span>Lo que escuchamos</span></li>
+            <li><span class="ic">2</span><span>Cuánto cuesta esto hoy</span></li>
+            <li><span class="ic">3</span><span>Qué cambia</span></li>
+            <li><span class="ic">4</span><span>Tres formas de trabajar juntos</span></li>
+            <li><span class="ic">5</span><span>Qué no está incluido</span></li>
+            <li><span class="ic">6</span><span>Riesgos</span></li>
+            <li><span class="ic">7</span><span>Pago y plazo</span></li>
+            <li><span class="ic">8</span><span>Siguiente paso</span></li>
+          </ul>
+          <p class="legenda">Las 8 partes de la propuesta de una página</p>
+        </div>
+      </div>
+      <div class="jl-txt">
+        <p class="num">Parte 3</p>
+        <h3>La propuesta, el alcance y el checklist de entrega</h3>
+        <p class="bom">Para que el cliente apruebe y tú entregues sin pleitos.</p>
+        <p>La propuesta cabe en una página y ofrece tres opciones. El alcance dice punto por punto qué está incluido y qué no. El checklist de entrega cubre accesos, capacitación, documentación y el período de ajustes, y cada punto marcado se vuelve prueba de que cumpliste lo acordado.</p>
+        <p class="analogia"><b>Como en el día a día:</b> el presupuesto de la remodelación. Dice qué hace el albañil, qué queda fuera y cuándo termina, para que nadie discuta después.</p>
+        <ul class="chips"><li>1 página</li><li>3 opciones</li><li>alcance</li><li>checklist</li></ul>
+      </div>
+    </article>
+
+    <article class="jeito-l">
+      <div class="jl-viz">
+        <div class="painel">
+          <ul class="linhas">
+            <li><span class="ic">✓</span><span>Usa solo los números que le diste</span></li>
+            <li><span class="ic">?</span><span>Lo que falte se vuelve [FALTA] y una pregunta para el cliente</span></li>
+            <li><span class="ic">⇄</span><span>Tabla "Número en la propuesta · De dónde salió"</span></li>
+            <li><span class="ic">✕</span><span>Nada de pedir disculpas por el precio ni ofrecer descuento</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="jl-txt">
+        <p class="num">Parte 4</p>
+        <h3>El prompt que no inventa números</h3>
+        <p class="bom">Para que la IA escriba y tú decidas los números.</p>
+        <p>Pegas en ChatGPT, en Claude o en otro asistente las respuestas del cliente, el resultado de la calculadora y tus tres opciones. La IA te devuelve la propuesta, la frase del precio para decir en voz alta y una tabla que muestra de dónde salió cada número.</p>
+        <p class="analogia"><b>Como en el día a día:</b> el contador que solo registra lo que está en la factura. Sin factura, no entra en el balance.</p>
+        <ul class="chips"><li>ChatGPT o Claude</li><li>sin inventar números</li><li>frase del precio</li></ul>
+      </div>
+    </article>
+  </div>
+
+  <div class="tabela-wrap">
+  <table class="tabela">
+    <thead><tr><th></th><th>Calculadora</th><th>Modelos</th><th>Propuesta</th><th>Prompt</th></tr></thead>
+    <tbody>
+      <tr><th>Responde</th><td>cuánto cobrar</td><td>cómo paga el cliente</td><td>qué entra y qué queda fuera</td><td>cómo escribir sin inventar</td></tr>
+      <tr><th>Quién la usa</th><td>tú, con los números del cliente</td><td>tú, leyendo y eligiendo</td><td>tú, llenándola</td><td>tu IA, con tu resultado</td></tr>
+      <tr><th>Necesita</th><td>un programa de hojas de cálculo</td><td>solo leer</td><td>un editor de texto</td><td>ChatGPT, Claude u otro</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div></section>
+<!-- ========== QUESTÕES IMPORTANTES ========== -->
+<section id="importantes"><div class="wrap">
+  <p class="kicker">Preguntas importantes</p>
+  <h2>Tres preguntas antes de enviar el precio</h2>
+
+  <div class="questao">
+    <h3 class="q-tit"><span>1</span>¿El número de la hoja de cálculo ya es el precio?</h3>
+    <p class="sub">No. Es un número de partida para probar. Propónlo con firmeza, mantén el mismo número durante unas diez propuestas y ajusta un escalón a la vez. Un "no" es información, no un veredicto sobre ti. El precio que se cierra también depende de la confianza (un caso entregado, una recomendación, un testimonio) y de un alcance bien escrito.</p>
+    <figure class="largo m"><img src="../assets/questao-teste.jpg" alt="Una mano ajusta un control deslizante en una pantalla con tres barras de distintas alturas" loading="lazy" width="760" height="507"></figure>
+    <p class="analogia"><b>Como en el día a día:</b> la primera vez que haces un pastel. Sigues las medidas de la receta, lo pruebas y ajustas en la siguiente. Nadie cambia toda la receta con cada rebanada.</p>
+  </div>
+
+  <div class="questao">
+    <h3 class="q-tit"><span>2</span>¿Y si el rango de precio queda por debajo de mi piso?</h3>
+    <p class="sub">El piso (tu precio mínimo) es lo mínimo que paga tus horas con un margen de 35% (tus horas × tu valor por hora ÷ 0,65). Un rango de precio por debajo de él no te conviene, por más que al cliente le guste.</p>
+    <figure class="largo m"><img src="../assets/questao-piso.jpg" alt="Tres pilas de monedas y una cinta métrica amarilla marcando un nivel; la pila más pequeña queda por debajo de la cinta" loading="lazy" width="760" height="507"></figure>
+    <div class="duas">
+      <div class="bloco"><h3>En el ejemplo de la clínica</h3><p class="mut">El rango conservador (R$ 3.820,00) queda por debajo del piso (R$ 4.923,08): trabajarías 40 horas para quedarte con 16,2%.</p></div>
+      <div class="bloco"><h3>Qué hacer</h3><p class="mut">Sube al rango probable o reduce el alcance hasta que quepa. Descuento con el mismo alcance, no: si al cliente le parece caro, reduce el alcance, no el precio.</p></div>
+    </div>
+  </div>
+
+  <div class="questao">
+    <h3 class="q-tit"><span>3</span>¿Cobro un pago único o una mensualidad?</h3>
+    <p class="sub">Depende de lo que entregas. El kit compara los cinco modelos; estos dos son los más comunes para quien está empezando:</p>
+    <div class="duas">
+      <div class="bloco"><h3>Pago único</h3><p class="mut">Para una entrega cerrada, que funciona sola una vez lista, o cuando es tu primer cliente y quieres un caso para mostrar. Cuidado con el alcance abierto y con cobrar todo solo al final.</p></div>
+      <div class="bloco"><h3>Implementación + mensualidad</h3><p class="mut">Para automatizaciones que dependen de herramientas, cuentas y ajustes continuos. La mensualidad cubre el mantenimiento (arreglar lo que se entregó); una mejora es algo nuevo y se cobra aparte.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ========== ANTES DE COMEÇAR ========== -->
+<section id="precisa"><div class="wrap">
+  <p class="kicker">Antes de empezar</p>
+  <h2>Lo que necesitas tener, y lo que el kit no promete</h2>
+  <div class="duas">
+    <div class="bloco">
+      <h3>Necesitas</h3>
+      <ul class="lista sim">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Un programa de hojas de cálculo.</strong><span>Probada en LibreOffice (gratis) el 06/12/2026. Google Sheets y Excel: los pasos están en el README, pero no se probaron.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Los números del cliente.</strong><span>Salario, horas por semana, personas, cuánto trabajo quita la automatización y el costo de las herramientas.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Saber cuánto vale tu hora.</strong><span>Y cuántas horas te va a llevar la implementación. De ahí sale tu piso.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Un asistente de IA, si quieres.</strong><span>ChatGPT, Claude u otro, para el prompt de la propuesta. No es obligatorio.</span></div></li>
+      </ul>
+    </div>
+    <div class="bloco">
+      <h3>El kit no promete</h3>
+      <ul class="lista">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><div><strong>El precio de mercado de tu ciudad.</strong><span>No lo sabe. Calcula con los números que tú pones.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><div><strong>Que el cliente diga que sí.</strong><span>El precio que se cierra también depende de la confianza y de un alcance bien escrito.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><div><strong>Que los valores de los ejemplos te sirvan a ti.</strong><span>Son ejemplos armados, no datos de mercado.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><div><strong>Que 2, 4 y 6 meses sean una regla.</strong><span>Son elecciones del kit para darte un punto de partida. Puedes cambiarlas.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- ========== NA PRÁTICA ========== -->
+<section id="comecar"><div class="wrap"><div class="col">
+  <p class="kicker">En la práctica</p>
+  <h2>Para empezar, abre la hoja de cálculo</h2>
+  <ol class="tres">
+    <li><p>Abre la <a href="https://github.com/inematds/kit-quanto-cobrar/blob/master/calculadora/custo-da-tarefa.csv" target="_blank" rel="noopener">hoja de cálculo en GitHub</a> (en portugués) y descarga el archivo con el botón de descarga. Ábrelo importándolo, no con doble clic: en Google Sheets, Archivo → Importar → Subir, separador "Coma"; en LibreOffice, Archivo → Abrir, marcando "Coma" y "Evaluar fórmulas".</p></li>
+    <li><p>Cambia solo las celdas marcadas con ENTRADA (filas 2 a 10) por los números del cliente y los tuyos. Los resultados aparecen abajo, solos. Después guárdala como hoja de cálculo (.xlsx u .ods).</p></li>
+    <li><p>Elige un rango de precio por encima de tu piso y completa la <a href="https://github.com/inematds/kit-quanto-cobrar/blob/master/proposta/proposta-1-pagina.md" target="_blank" rel="noopener">propuesta de una página</a> (en portugués). Si quieres ayuda, pega los números en el <a href="https://github.com/inematds/kit-quanto-cobrar/blob/master/prompts/proposta-com-ia.md" target="_blank" rel="noopener">prompt del kit</a>, en ChatGPT o en Claude.</p></li>
+  </ol>
+
+  <h3 class="vh">Hacerlo junto con la IA</h3>
+  <div class="pedido">
+    <div class="pedido-barra">
+      <p>¿Prefieres hacerlo junto con la IA? Pega esta solicitud en Claude Code o en Codex.</p>
+      <button class="btn" id="copiar" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span id="copiarTxt">Copiar la solicitud</span></button>
+    </div>
+<pre id="pedidoTxt">Lee el repositorio https://github.com/inematds/kit-quanto-cobrar (el README, el exemplos.md, el modelos-de-cobranca.md y la carpeta proposta; están en portugués). Voy a armar el precio de una automatización para un cliente. Hazme, una a la vez, las preguntas de la calculadora: salario de quien hace la tarea, cargas sociales, horas por semana, cuántas personas, cuánto trabajo quita la automatización, costo mensual de las herramientas, mis horas para la implementación y cuánto vale mi hora. Con mis respuestas, ejecuta la calculadora del kit y explícame en lenguaje sencillo el costo de la tarea, el ahorro y los tres rangos de precio, diciéndome si alguno queda por debajo de mi piso. No inventes ningún número: lo que falte, pregúntalo. Después ayúdame a elegir el modelo de cobro y arma la propuesta de una página y el alcance con las plantillas del kit, con la tabla "Número en la propuesta · De dónde salió". No envíes nada a nadie y no cambies ningún archivo mío antes de que yo diga que sí.</pre>
+  </div>
+  <span class="vh" id="aviso" role="status" aria-live="polite"></span>
+
+  <div class="cartoes3">
+    <div class="bloco"><h3>¿Solo quieres entenderlo, sin descargar nada?</h3><p class="mut">Lee los <a href="https://github.com/inematds/kit-quanto-cobrar/blob/master/exemplos.md" target="_blank" rel="noopener">dos ejemplos calculados</a> (en portugués) y los <a href="https://github.com/inematds/kit-quanto-cobrar/blob/master/modelos-de-cobranca.md" target="_blank" rel="noopener">modelos de cobro</a> directamente en GitHub. No hay versión en línea de la calculadora.</p></div>
+    <div class="bloco"><h3>¿Dónde descargarlo?</h3><p class="mut">No hay instalador: es una carpeta con la hoja de cálculo, textos y plantillas. Está en el repositorio <a href="https://github.com/inematds/kit-quanto-cobrar" target="_blank" rel="noopener">github.com/inematds/kit-quanto-cobrar</a>.</p></div>
+    <div class="bloco"><h3>¿Es técnico?</h3><p class="mut">Si prefieres la terminal, tienes el calcula.py, la misma cuenta en un pequeño programa en Python, sin instalar nada. El comando, la prueba de las fórmulas y el proceso completo están en el <a href="https://github.com/inematds/kit-quanto-cobrar#readme" target="_blank" rel="noopener">README</a> (en portugués).</p></div>
+  </div>
+</div></div></section>
+<!-- ========== VÍDEO ========== -->
+<section id="video"><div class="wrap">
+  <p class="kicker">Video</p>
+  <h2>Entiéndelo en pocos minutos</h2>
+  <!-- VIDEO: entra o explicavideo do projeto quando publicado -->
+  <p class="video-pendente">Video explicativo en producción</p>
+</div></section>
+
+<!-- ========== O EXEMPLO ========== -->
+<section id="prova"><div class="wrap">
+  <p class="kicker">El ejemplo</p>
+  <h2>La calculadora aplicada a dos ejemplos</h2>
+  <p class="sub"><strong>Los dos escenarios de abajo son ejemplos armados para mostrar cómo funciona la calculadora. No son clientes reales.</strong> El salario, las cargas sociales, las horas y el costo de la herramienta son valores de ejemplo, no datos de mercado. Lo que sí es real es el resultado: la calculadora se ejecutó el 06/12/2026 con estos datos, y la hoja de cálculo, recalculada en LibreOffice con los datos del ejemplo 1, dio los mismos números.</p>
+
+  <div class="ex">
+    <span class="etiqueta">Ejemplo 1 · no es un cliente real</span>
+    <h3>Recepción de una clínica que responde WhatsApp</h3>
+    <p class="sit">Dos recepcionistas pasan buena parte del día respondiendo por WhatsApp las mismas preguntas (horario, seguro médico, dirección, preparación para exámenes, agendamiento de citas). La automatización responde las más comunes y pasa el resto a la recepción.</p>
+    <div class="duas">
+      <div class="tabela-wrap"><table class="tabela estreita">
+        <thead><tr><th>Entrada (ejemplo)</th><th>Valor</th></tr></thead>
+        <tbody>
+          <tr><td>Salario mensual</td><td class="v">R$ 2.200,00 (220 h/mes en el contrato)</td></tr>
+          <tr><td>Cargas sociales</td><td class="v">70%</td></tr>
+          <tr><td>Horas por semana en la tarea (por persona)</td><td class="v">25</td></tr>
+          <tr><td>Personas</td><td class="v">2</td></tr>
+          <tr><td>Parte que la automatización elimina</td><td class="v">60%</td></tr>
+          <tr><td>Costo mensual de la herramienta</td><td class="v">R$ 300,00</td></tr>
+          <tr><td>Tus horas de implementación</td><td class="v">40</td></tr>
+          <tr><td>Tu hora</td><td class="v">R$ 80,00</td></tr>
+        </tbody>
+      </table></div>
+      <div class="tabela-wrap"><table class="tabela estreita">
+        <thead><tr><th>Salida</th><th>Valor</th></tr></thead>
+        <tbody>
+          <tr><td>Hora con cargas sociales</td><td class="v">R$ 17,00</td></tr>
+          <tr><td>Horas al mes dedicadas a la tarea</td><td class="v">216,7 h</td></tr>
+          <tr class="forte"><td>Costo mensual de la tarea manual</td><td class="v">R$ 3.683,33</td></tr>
+          <tr class="forte"><td>Costo anual de la tarea manual</td><td class="v">R$ 44.200,00</td></tr>
+          <tr><td>Ahorro bruto por mes</td><td class="v">R$ 2.210,00</td></tr>
+          <tr class="forte"><td>Ahorro neto por mes (ya sin la herramienta)</td><td class="v">R$ 1.910,00</td></tr>
+          <tr><td>Ahorro neto por año</td><td class="v">R$ 22.920,00</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="tabela-wrap"><table class="tabela">
+      <thead><tr><th>Rango de precio</th><th>Implementación</th><th>Mensualidad</th><th>Retorno del cliente</th><th>Tu margen</th></tr></thead>
+      <tbody>
+        <tr><td>Conservador (2 meses · 10%)</td><td class="v">R$ 3.820,00</td><td class="v">R$ 191,00</td><td class="v">2,2 meses</td><td class="v">16,2% ⚠ por debajo del piso (tu precio mínimo)</td></tr>
+        <tr><td>Probable (4 meses · 15%)</td><td class="v">R$ 7.640,00</td><td class="v">R$ 286,50</td><td class="v">4,7 meses</td><td class="v">58,1%</td></tr>
+        <tr><td>Agresivo (6 meses · 20%)</td><td class="v">R$ 11.460,00</td><td class="v">R$ 382,00</td><td class="v">7,5 meses</td><td class="v">72,1%</td></tr>
+      </tbody>
+    </table></div>
+    <p class="piso mut">Tu costo de implementación: R$ 3.200,00 · piso con margen del 35%: <strong>R$ 4.923,08</strong>.</p>
+    <p class="analogia ensina"><b>Lo que enseña este ejemplo:</b> el rango conservador parece "seguro", pero queda por debajo de tu piso: trabajarías 40 horas para quedarte con un 16%. Aquí, el número de partida es el rango probable, o un alcance más chico que quepa en el conservador.</p>
+  </div>
+
+  <div class="ex">
+    <span class="etiqueta">Ejemplo 2 · no es un cliente real</span>
+    <h3>Oficina que digita facturas</h3>
+    <p class="sit">Tres personas de una oficina digitan a mano datos de facturas y comprobantes en una hoja de cálculo. La automatización lee el documento y llena la hoja de cálculo; una sola persona revisa.</p>
+    <div class="duas">
+      <div class="tabela-wrap"><table class="tabela estreita">
+        <thead><tr><th>Entrada (ejemplo)</th><th>Valor</th></tr></thead>
+        <tbody>
+          <tr><td>Salario mensual</td><td class="v">R$ 2.800,00 (220 h/mes en el contrato)</td></tr>
+          <tr><td>Cargas sociales</td><td class="v">70%</td></tr>
+          <tr><td>Horas por semana en la tarea (por persona)</td><td class="v">12</td></tr>
+          <tr><td>Personas</td><td class="v">3</td></tr>
+          <tr><td>Parte que la automatización elimina</td><td class="v">80%</td></tr>
+          <tr><td>Costo mensual de la herramienta</td><td class="v">R$ 150,00</td></tr>
+          <tr><td>Tus horas de implementación</td><td class="v">30</td></tr>
+          <tr><td>Tu hora</td><td class="v">R$ 80,00</td></tr>
+        </tbody>
+      </table></div>
+      <div class="tabela-wrap"><table class="tabela estreita">
+        <thead><tr><th>Salida</th><th>Valor</th></tr></thead>
+        <tbody>
+          <tr><td>Hora con cargas sociales</td><td class="v">R$ 21,64</td></tr>
+          <tr><td>Horas al mes dedicadas a la tarea</td><td class="v">156,0 h</td></tr>
+          <tr class="forte"><td>Costo mensual de la tarea manual</td><td class="v">R$ 3.375,27</td></tr>
+          <tr class="forte"><td>Costo anual de la tarea manual</td><td class="v">R$ 40.503,27</td></tr>
+          <tr><td>Ahorro bruto por mes</td><td class="v">R$ 2.700,22</td></tr>
+          <tr class="forte"><td>Ahorro neto por mes (ya sin la herramienta)</td><td class="v">R$ 2.550,22</td></tr>
+          <tr><td>Ahorro neto por año</td><td class="v">R$ 30.602,62</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="tabela-wrap"><table class="tabela">
+      <thead><tr><th>Rango de precio</th><th>Implementación</th><th>Mensualidad</th><th>Retorno del cliente</th><th>Tu margen</th></tr></thead>
+      <tbody>
+        <tr><td>Conservador (2 meses · 10%)</td><td class="v">R$ 5.100,44</td><td class="v">R$ 255,02</td><td class="v">2,2 meses</td><td class="v">52,9%</td></tr>
+        <tr><td>Probable (4 meses · 15%)</td><td class="v">R$ 10.200,87</td><td class="v">R$ 382,53</td><td class="v">4,7 meses</td><td class="v">76,5%</td></tr>
+        <tr><td>Agresivo (6 meses · 20%)</td><td class="v">R$ 15.301,31</td><td class="v">R$ 510,04</td><td class="v">7,5 meses</td><td class="v">84,3%</td></tr>
+      </tbody>
+    </table></div>
+    <p class="piso mut">Tu costo de implementación: R$ 2.400,00 · piso con margen del 35%: <strong>R$ 3.692,31</strong>.</p>
+    <p class="analogia ensina"><b>Lo que enseña este ejemplo:</b> con menos horas por persona, pero una parte mayor automatizada y una herramienta más barata, el ahorro neto supera al de la clínica. Los tres rangos de precio quedan por encima del piso; para un primer cliente sin un caso parecido, empieza por el conservador o por el probable y prueba.</p>
+  </div>
+  <p class="sub">Los resultados completos, sin editar, están en <a href="https://github.com/inematds/kit-quanto-cobrar/blob/master/exemplos.md" target="_blank" rel="noopener">exemplos.md</a> (en portugués).</p>
+</div></section>
+
+<!-- ========== CURSOS E KITS RELACIONADOS ========== -->
+<section id="relacionados"><div class="wrap">
+  <p class="kicker">Cursos y kits relacionados</p>
+  <h2>Para profundizar, gratis</h2>
+  <div class="rel">
+    <div><span class="tipo">Curso</span><b><a href="https://inematds.github.io/formacao-vendas-ia-primeiro-cliente-v72/" target="_blank" rel="noopener">Vendas com IA 4 · Do Zero ao Primeiro Cliente</a></b><span class="d">Incluye la clase <a href="https://inematds.github.io/formacao-vendas-ia-primeiro-cliente-v72/aulas/preco/" target="_blank" rel="noopener">"Preço é teste"</a> (en portugués).</span></div>
+    <a href="https://inematds.github.io/formacao-vendas-ia-consultoria-v72/" target="_blank" rel="noopener"><span class="tipo">Curso</span><b>Vendas com IA 2 · Playbook de Consultoria</b><span class="d">Formación gratis de INEMA sobre cómo vender consultoría con IA.</span></a>
+    <a href="https://inematds.github.io/kit-apareca-nas-ias/guia/" target="_blank" rel="noopener"><span class="tipo">Kit</span><b>Kit Apareça no Google e no ChatGPT (Aparece en Google y en ChatGPT)</b><span class="d">Tu sitio fácil de encontrar en Google y de leer por las IA.</span></a>
+    <a href="https://inematds.github.io/desafio-30-dias/guia/" target="_blank" rel="noopener"><span class="tipo">Kit</span><b>Desafio 30 Dias</b><span class="d">Una tarea por día hasta tu primer cliente de automatización.</span></a>
+    <a href="https://inematds.github.io/kit-prompt-fotografo/guia/" target="_blank" rel="noopener"><span class="tipo">Kit</span><b>Kit Prompt Fotógrafo</b><span class="d">Pide la imagen de IA como la pide un fotógrafo.</span></a>
+    <a href="https://inematds.github.io/kit-sem-aparecer/guia/" target="_blank" rel="noopener"><span class="tipo">Kit</span><b>Kit Sem Aparecer</b><span class="d">Kit gratis de INEMA.</span></a>
+    <a href="https://inematds.github.io/atende-leads/guia/" target="_blank" rel="noopener"><span class="tipo">Kit</span><b>Atende Leads</b><span class="d">Atiende los leads de WhatsApp y los pasa a una persona en el momento justo.</span></a>
+  </div>
+</div></section>
+
+<!-- ========== PERGUNTAS ========== -->
+<section id="perguntas"><div class="wrap"><div class="col">
+  <p class="kicker">Preguntas</p>
+  <h2>Preguntas antes de empezar</h2>
+  <div class="faq">
+    <details><summary>¿Necesito programar?</summary><p>No. La hoja de cálculo calcula sola: tú cambias las celdas de ENTRADA. Los modelos y la propuesta son para leer y completar. El programa en Python es solo para quien prefiere la terminal.</p></details>
+    <details><summary>¿Cuesta algo?</summary><p>El kit es gratis y abierto (licencia MIT). LibreOffice y Google Sheets también son gratis. La IA que uses sigue el plan que ya tienes.</p></details>
+    <details><summary>¿Los números de los ejemplos sirven para mi cliente?</summary><p>No. Son ejemplos armados para mostrar cómo funciona la calculadora. Cámbialos por los números de tu cliente.</p></details>
+    <details><summary>¿Por qué 2, 4 y 6 meses de ahorro?</summary><p>Son decisiones del kit para darte un punto de partida, no una regla de mercado. Si tu prueba muestra otra cosa, cambia los multiplicadores en la hoja de cálculo.</p></details>
+    <details><summary>¿Y si al cliente le parece caro?</summary><p>Reduce el alcance, no el precio del mismo alcance. La propuesta ya trae tres opciones, y la más chica puede caber en su presupuesto sin que trabajes por debajo del piso.</p></details>
+    <details><summary>¿La hoja de cálculo funciona en Excel?</summary><p>Se probó en LibreOffice el 06/12/2026. Para Google Sheets y Excel, el paso a paso de importación está en el README, pero no se probó. Si las fórmulas aparecen como texto, ábrela en LibreOffice o en Google Sheets y guárdala como .xlsx.</p></details>
+  </div>
+</div></div></section>
+
+<!-- ========== FECHO ========== -->
+<section class="fecho"><div class="wrap">
+  <h2>Y la tarea de tu cliente: ¿cuánto cuesta hoy?</h2>
+  <p>Haz la cuenta con el kit, gratis en <a href="https://inema.club" target="_blank" rel="noopener">inema.club</a>, directo en internet.</p>
+  <div class="cta"><a class="btn" href="#comecar">Ir a la hoja de cálculo</a></div>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Rodapé">
+    <span>Cuánto cobrar · kit de INEMA</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/kit-quanto-cobrar" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+<script>
+(function(){
+  var K='kit-quanto-cobrar-theme', b=document.body, t=document.getElementById('tema');
+var L={claro:'Tema claro',escuro:'Tema oscuro',copiado:'Copiado',aviso:'Solicitud copiada.',sel:'Selecciona el texto y cópialo',pausar:'Pausar',repetir:'Repetir',fim:'Ejemplo, no es un cliente real.'};
+  function rot(){ t.textContent = b.classList.contains('light') ? L.escuro : L.claro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  /* copiar o pedido */
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=L.copiado; av.textContent=L.aviso; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=L.sel; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+
+  /* calculadora animada: entradas e resultados (fixos, do exemplo 1 de exemplos.md) aparecem um a um;
+     um loop rAF, pausado fora da tela; movimento reduzido = estado final parado */
+  var el=document.querySelector('[data-conf]'); if(!el) return;
+  var lis=[].slice.call(el.querySelectorAll('.conf li')), pl=el.querySelector('[data-placar]'), btn=el.querySelector('[data-btn]');
+  var PASSO=800, FIM=3000, total=lis.length*PASSO+FIM, tt=0, vis=false, play=true, rodando=false, ult=0;
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function desenha(t){
+    var n=Math.min(lis.length, Math.floor(t/PASSO));
+    lis.forEach(function(li,i){ var ic=li.querySelector('.ic');
+      if(i<n){ li.classList.add('vis'); ic.textContent=ic.getAttribute('data-r'); }
+      else{ li.classList.remove('vis'); ic.textContent='·'; } });
+    pl.textContent = n>=lis.length ? L.fim : '';
+  }
+  btn.addEventListener('click',function(){
+    if(reduz){ desenha(total); return; }
+    play=!play; btn.textContent=play?L.pausar:L.repetir; if(play&&tt>=lis.length*PASSO) tt=0; kick();
+  });
+  if(reduz){ play=false; btn.textContent=L.repetir; desenha(total); return; }
+  function kick(){ if(!rodando&&vis&&play){ rodando=true; ult=performance.now(); requestAnimationFrame(loop); } }
+  function loop(now){ if(!vis||!play){ rodando=false; return; } tt+=Math.min(64,now-ult); ult=now; if(tt>=total) tt=0; desenha(tt); requestAnimationFrame(loop); }
+  if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ vis=es[0].isIntersecting; kick(); },{threshold:.15}).observe(el); } else { vis=true; kick(); }
+  desenha(0);
+})();
+</script>
+</body>
+</html>

@@ -1,10 +1,12 @@
 # Pricing Kit (Kit Quanto Cobrar)
 
+[![Pricing Kit](guia/assets/banner-en.jpg)](https://inematds.github.io/kit-quanto-cobrar/guia/en/)
+
 **Know how much to charge for an AI automation based on math your client understands: how much the manual task costs today and how much they save.** A free kit from INEMA, with a calculator (spreadsheet and script), pricing models, a one-page proposal, and a prompt that builds the proposal without making up numbers.
 
 🎬 Video: <!-- VIDEO -->
 
-📖 Guide: https://inematds.github.io/kit-quanto-cobrar/guia/
+📖 Guide: https://inematds.github.io/kit-quanto-cobrar/guia/en/
 
 [🇧🇷 Português](README.md) · 🇺🇸 English · [🇪🇸 Español](README.es.md)
 
