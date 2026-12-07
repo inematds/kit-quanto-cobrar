@@ -4,7 +4,7 @@
 
 **Descubre cuánto cobrar por una automatización con IA a partir de una cuenta que tu cliente entiende: cuánto cuesta hoy la tarea manual y cuánto ahorra.** Kit gratuito de INEMA, con calculadora (hoja de cálculo y script), modelos de cobro, propuesta de una página y un prompt que arma la propuesta sin inventar números.
 
-🎬 Video: <!-- VIDEO -->
+🎬 Video: https://www.youtube.com/watch?v=jwpeuqQN2Jk
 
 📖 Guía: https://inematds.github.io/kit-quanto-cobrar/guia/es/
 
