@@ -1,0 +1,43 @@
+KIT QUANTO COBRAR — custo da tarefa e faixas de preço (valores em R$)
+
+ENTRADAS
+  Salário mensal: R$ 2.200,00 (220 h/mês no contrato)
+  Encargos: 70%
+  Horas por semana na tarefa (por pessoa): 25
+  Pessoas: 2
+  Parte que a automação tira: 60%
+  Custo mensal da ferramenta: R$ 300,00
+  Suas horas para implantar: 40
+  Sua hora: R$ 80,00
+
+1. QUANTO A TAREFA MANUAL CUSTA HOJE
+  Hora da pessoa (sem encargos) .......... R$ 10,00
+  Hora com encargos ...................... R$ 17,00
+  Horas por mês gastas na tarefa ......... 216,7 h
+  Custo mensal da tarefa ................. R$ 3.683,33
+  Custo anual da tarefa .................. R$ 44.200,00
+
+2. QUANTO A AUTOMAÇÃO ECONOMIZA
+  Horas liberadas por mês ................ 130,0 h
+  Economia bruta por mês ................. R$ 2.210,00
+  (-) custo mensal da ferramenta ......... R$ 300,00
+  Economia líquida por mês ............... R$ 1.910,00
+  Economia líquida por ano ............... R$ 22.920,00
+
+3. FAIXAS DE PREÇO SUGERIDAS (número de partida para testar)
+  Implantação = N meses de economia líquida · Mensalidade = % da economia líquida
+  Retorno do cliente = implantação ÷ (economia − mensalidade)
+  Conservadora  implantação    R$ 3.820,00  (2 meses)  + mensalidade    R$ 191,00 (10%)  · retorno em 2,2 meses
+  Provável      implantação    R$ 7.640,00  (4 meses)  + mensalidade    R$ 286,50 (15%)  · retorno em 4,7 meses
+  Agressiva     implantação   R$ 11.460,00  (6 meses)  + mensalidade    R$ 382,00 (20%)  · retorno em 7,5 meses
+
+4. O SEU LADO DA CONTA
+  Seu custo de implantação (suas horas × sua hora) .. R$ 3.200,00
+  Piso com margem de 35% .......................... R$ 4.923,08
+  Conservadora  sua margem 16,2%  ⚠ ABAIXO DO PISO: não vale para você
+  Provável      sua margem 58,1%
+  Agressiva     sua margem 72,1%
+
+Lembrete: preço é teste. Proponha firme, mantenha o mesmo número por umas dez
+propostas e ajuste um degrau por vez. A mensalidade cobre MANUTENÇÃO; melhoria
+(coisa nova) é cobrada à parte ou com cota de horas.

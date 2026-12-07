@@ -1,0 +1,35 @@
+Campo,Valor,Como usar
+Salário mensal da pessoa que faz a tarefa (R$),2200,"ENTRADA. Troque pelo salário real do cliente (exemplo: recepção de clínica)."
+Horas de trabalho por mês no contrato dela,220,ENTRADA. 220 é o comum para 44 horas por semana.
+Encargos e benefícios (% sobre o salário),70,"ENTRADA. Pergunte ao contador do cliente; 70 aqui é só exemplo."
+Horas por semana que CADA pessoa gasta na tarefa,25,ENTRADA. Pergunte e confira com a equipe.
+Quantas pessoas fazem a tarefa,2,ENTRADA.
+Parte da tarefa que a automação tira das mãos (%),60,"ENTRADA. Seja honesto: quase nunca é 100."
+Custo mensal para rodar a automação (R$),300,"ENTRADA. Ferramentas, assinaturas e mensagens que o cliente paga."
+Suas horas estimadas para implantar,40,ENTRADA.
+Quanto vale a sua hora (R$),80,ENTRADA.
+RESULTADOS,,Não mexa daqui para baixo: as células calculam sozinhas.
+Hora da pessoa sem encargos (R$),=B2/B3,salário ÷ horas do contrato
+Hora com encargos (R$),=B12*(100+B4)/100,hora × (1 + encargos)
+Horas por mês gastas na tarefa,=B5*B6*52/12,horas por semana × pessoas × 52 semanas ÷ 12 meses
+Custo mensal da tarefa manual (R$),=B14*B13,horas por mês × hora com encargos
+Custo anual da tarefa manual (R$),=B15*12,custo mensal × 12
+Economia bruta por mês (R$),=B15*B7/100,custo mensal × parte que a automação tira
+Economia líquida por mês (R$),=B17-B8,economia bruta − custo da ferramenta. Se der zero ou negativo: NÃO SE PAGA.
+Economia líquida por ano (R$),=B18*12,economia líquida × 12
+FAIXAS DE PREÇO (número de partida para testar),,Implantação = N meses de economia líquida. Mensalidade = % da economia líquida.
+Conservadora: implantação (2 meses de economia),=B18*2,
+Conservadora: mensalidade (10% da economia),=B18*10/100,
+Provável: implantação (4 meses de economia),=B18*4,
+Provável: mensalidade (15% da economia),=B18*15/100,
+Agressiva: implantação (6 meses de economia),=B18*6,Só com prova: caso parecido entregue e depoimento.
+Agressiva: mensalidade (20% da economia),=B18*20/100,
+Retorno do cliente na faixa conservadora (meses),=B21/(B18-B22),implantação ÷ (economia − mensalidade)
+Retorno do cliente na faixa provável (meses),=B23/(B18-B24),
+Retorno do cliente na faixa agressiva (meses),=B25/(B18-B26),
+O SEU LADO DA CONTA,,
+Seu custo de implantação (R$),=B9*B10,suas horas × sua hora
+Piso com margem de 35% (R$),=B31*100/65,"seu custo ÷ 0,65. Faixa abaixo do piso não vale para você."
+Sua margem na conservadora (%),=(B21-B31)/B21*100,(implantação − seu custo) ÷ implantação
+Sua margem na provável (%),=(B23-B31)/B23*100,
+Sua margem na agressiva (%),=(B25-B31)/B25*100,
